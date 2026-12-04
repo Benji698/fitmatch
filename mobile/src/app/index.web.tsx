@@ -9,6 +9,7 @@ import { Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from
 
 import { Bouton } from '@/components/bouton';
 import { FormulaireListeAttente } from '@/components/formulaire-liste-attente';
+import { LIEN_PAIEMENT_STRIPE } from '@/data/abonnement';
 import { Texte } from '@/components/texte';
 import { EMAIL_CONTACT } from '@/data/liste-attente';
 import { arrondis, couleurs, espaces, polices } from '@/theme/theme';
@@ -45,6 +46,9 @@ export default function AccueilCoachs() {
   const allerAuFormulaire = () => defilement.current?.scrollTo({ y: positionFormulaire.current, animated: true });
   const essayerApp = () => router.push('/bienvenue');
   const essayerMatching = () => router.push('/matching');
+  // Ouvre la page de paiement Stripe dans le même onglet : après le paiement,
+  // Stripe ramène le coach sur notre page /merci.
+  const sAbonner = () => window.location.assign(LIEN_PAIEMENT_STRIPE);
 
   return (
     <>
@@ -131,6 +135,11 @@ export default function AccueilCoachs() {
                 Ta vitrine, ton classement dans le matching, des demandes illimitées. Sans engagement.
               </Texte>
               <Texte style={styles.offre}>2 mois offerts pour les inscrits de la liste d’attente</Texte>
+              <Bouton titre="S’abonner pour 9,99 €/mois" onPress={sAbonner} />
+              {/* Réassurance : qui encaisse, et honnêteté sur le mode test (aucun vrai prélèvement). */}
+              <Texte variante="legende" style={styles.reassurance}>
+                Paiement sécurisé par Stripe. Version de démonstration : aucun montant réel n’est prélevé.
+              </Texte>
             </View>
           </Section>
 
@@ -287,6 +296,10 @@ const styles = StyleSheet.create({
     fontFamily: polices.semiGras,
     fontSize: 15,
     color: couleurs.succes,
+  },
+  reassurance: {
+    textAlign: 'center',
+    color: couleurs.texteSecondaire,
   },
   question: {
     gap: espaces.xs,

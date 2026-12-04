@@ -98,6 +98,8 @@ function Navigation() {
       {/* Écrans sans barre de titre : ils gèrent eux-mêmes leur haut d'écran. */}
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="bienvenue" options={{ headerShown: false, animation: 'fade' }} />
+      {/* Page de retour après un paiement Stripe : pas de barre, pas de retour vers la page de paiement. */}
+      <Stack.Screen name="merci" options={{ headerShown: false }} />
       {/* "title" sert aussi de texte au bouton retour des écrans suivants (sur le web). */}
       <Stack.Screen name="(client)/(onglets)" options={{ headerShown: false, animation: 'fade', title: 'Accueil' }} />
       <Stack.Screen name="pro/(onglets)" options={{ headerShown: false, animation: 'fade', title: 'Tableau de bord' }} />
