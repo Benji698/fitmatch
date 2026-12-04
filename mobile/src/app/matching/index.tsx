@@ -96,7 +96,8 @@ export default function Matching() {
       {/* Haut d'écran : croix pour quitter + progression. */}
       <View style={styles.haut}>
         <Pressable
-          onPress={() => router.back()}
+          // Ouvert par un lien direct (sans écran précédent) : on renvoie vers l'accueil de l'app.
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/accueil'))}
           style={({ pressed }) => [styles.boutonFermer, pressed ? styles.appuye : null]}
           accessibilityRole="button"
           accessibilityLabel="Quitter le questionnaire">

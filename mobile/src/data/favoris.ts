@@ -28,8 +28,11 @@ function sAbonner(prevenir: () => void) {
 
 // Hook pour les écrans : renvoie la liste des identifiants favoris, toujours à jour.
 // useSyncExternalStore est la façon prévue par React de lire une donnée extérieure aux composants.
+// Le 3e argument sert à la fabrication des pages du site web (rendu statique) :
+// à ce moment-là, aucun visiteur n'a encore de favoris, on part donc d'une liste vide.
+const AUCUN_FAVORI: string[] = [];
 export function useIdsFavoris(): string[] {
-  return useSyncExternalStore(sAbonner, () => idsFavoris);
+  return useSyncExternalStore(sAbonner, () => idsFavoris, () => AUCUN_FAVORI);
 }
 
 // ---------- Lecture ----------

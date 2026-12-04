@@ -4,8 +4,8 @@
 //
 // ⚠️ Version 1 : cette page s'affiche pour quiconque connaît son adresse. Pour être sûr
 // qu'un coach a vraiment payé, il faudra un webhook Stripe côté serveur (version 2).
-import Head from 'expo-router/head';
 import { router, useLocalSearchParams } from 'expo-router';
+import type { Metadata } from 'expo-router/server';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Bouton } from '@/components/bouton';
@@ -13,19 +13,18 @@ import { Texte } from '@/components/texte';
 import { EMAIL_CONTACT } from '@/data/liste-attente';
 import { arrondis, couleurs, espaces } from '@/theme/theme';
 
+// noindex : cette page ne doit jamais apparaître dans Google. Un inconnu qui
+// tomberait dessus croirait avoir payé. (Elle est aussi absente du sitemap.)
+export function generateMetadata(): Metadata {
+  return { title: 'Merci — FitMatch', robots: 'noindex' };
+}
+
 export default function Merci() {
   // L'identifiant du paiement, s'il est présent : on l'affiche en petit, utile en cas de question.
   const { session_id: identifiantPaiement } = useLocalSearchParams<{ session_id?: string }>();
 
   return (
     <>
-      <Head>
-        <title>Merci — FitMatch</title>
-        {/* noindex : cette page ne doit jamais apparaître dans Google. Un inconnu qui
-            tomberait dessus croirait avoir payé. */}
-        <meta name="robots" content="noindex" />
-      </Head>
-
       <ScrollView style={styles.page} contentContainerStyle={styles.contenu}>
         <View style={styles.colonne}>
           <Texte variante="grandTitre" accessibilityRole="header">

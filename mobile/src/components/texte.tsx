@@ -21,12 +21,19 @@ type Variante =
 
 type Props = TextProps & {
   variante?: Variante;
+  // Sur le web, un titre (accessibilityRole="header") devient une balise <h1>.
+  // niveauTitre={2} en fait un <h2> : Google attend un seul <h1> par page.
+  // Sans effet sur téléphone.
+  niveauTitre?: 2 | 3;
 };
 
-export function Texte({ variante = 'corps', style, ...reste }: Props) {
+export function Texte({ variante = 'corps', style, niveauTitre, ...reste }: Props) {
+  // "aria-level" est lu par la version web de React Native pour choisir h2, h3…
+  // (il n'existe pas dans les types de React Native, d'où la conversion de type).
+  const niveau = niveauTitre ? ({ 'aria-level': niveauTitre } as unknown as TextProps) : null;
   // On combine le style de la variante avec un éventuel style passé en plus.
   // Le style passé en dernier gagne en cas de conflit.
-  return <Text style={[styles[variante], style]} {...reste} />;
+  return <Text style={[styles[variante], style]} {...reste} {...niveau} />;
 }
 
 // StyleSheet.create prépare les styles une seule fois, au chargement du fichier,

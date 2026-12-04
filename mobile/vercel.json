@@ -4,5 +4,13 @@
   "installCommand": "npm install",
   "buildCommand": "npx expo export --platform web",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/coach/:slug", "destination": "/coach/[slug]" },
+    { "source": "/demande/nouvelle/:coachId", "destination": "/demande/nouvelle/[coachId]" },
+    { "source": "/demande/:id", "destination": "/demande/[id]" },
+    { "source": "/pro/demande/:id", "destination": "/pro/demande/[id]" },
+    { "source": "/avis/nouveau/:demandeId", "destination": "/avis/nouveau/[demandeId]" },
+    { "source": "/legal/:page", "destination": "/legal/[page]" }
+  ]
 }

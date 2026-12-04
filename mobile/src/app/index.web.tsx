@@ -2,8 +2,8 @@
 // Le « .web » du nom de fichier fait qu'Expo Router n'utilise ce fichier QUE sur le web.
 // Sur iPhone et Android, c'est index.tsx (l'aiguillage vers l'app) qui reste utilisé.
 // Le texte vient mot pour mot de docs/contenu.md (TP hackathon, jour 2).
-import Head from 'expo-router/head';
 import { router } from 'expo-router';
+import type { Metadata } from 'expo-router/server';
 import { useRef, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
@@ -12,6 +12,7 @@ import { FormulaireListeAttente } from '@/components/formulaire-liste-attente';
 import { LIEN_PAIEMENT_STRIPE } from '@/data/abonnement';
 import { Texte } from '@/components/texte';
 import { EMAIL_CONTACT } from '@/data/liste-attente';
+import { ADRESSE_SITE } from '@/data/site';
 import { arrondis, couleurs, espaces, polices } from '@/theme/theme';
 
 // Les trois étapes de la section « Comment ça marche ».
@@ -37,6 +38,31 @@ const QUESTIONS = [
   },
 ];
 
+// Ce que Google lit en premier : le titre de l'onglet, la description sous le lien,
+// l'adresse officielle (canonical) et l'aperçu lors d'un partage (og:…).
+// generateMetadata est appelée au moment de fabriquer le site : ces balises sont
+// donc écrites directement dans le fichier HTML de la page.
+// ⚠️ Titre et description provisoires : à ajuster avec les mots-clés choisis (flag D1).
+const TITRE = 'Trouver des clients quand on est coach sportif | FitMatch';
+const DESCRIPTION =
+  'Coach sportif ou bien-être ? FitMatch présente ta vitrine aux personnes qui cherchent ton sport, près de chez toi, à ton prix. 9,99 € par mois.';
+
+export function generateMetadata(): Metadata {
+  return {
+    title: TITRE,
+    description: DESCRIPTION,
+    alternates: { canonical: `${ADRESSE_SITE}/` },
+    openGraph: {
+      title: TITRE,
+      description: DESCRIPTION,
+      url: `${ADRESSE_SITE}/`,
+      siteName: 'FitMatch',
+      locale: 'fr_FR',
+      type: 'website',
+    },
+  };
+}
+
 export default function AccueilCoachs() {
   // Pour que les boutons « Rejoindre la liste » fassent défiler jusqu'au formulaire,
   // on garde une référence vers la zone de défilement et la position du formulaire.
@@ -52,15 +78,6 @@ export default function AccueilCoachs() {
 
   return (
     <>
-      {/* Titre de l'onglet et description affichée par Google sous le lien. */}
-      <Head>
-        <title>FitMatch — des clients près de chez toi pour les coachs sport et bien-être</title>
-        <meta
-          name="description"
-          content="FitMatch présente ta vitrine aux personnes qui cherchent ton sport, dans ton secteur, à ton prix. 9,99 € par mois, 2 mois offerts au lancement."
-        />
-      </Head>
-
       <ScrollView ref={defilement} style={styles.page} contentContainerStyle={styles.contenuPage}>
         {/* Toutes les sections ont la même largeur maximale : lisible sur grand écran. */}
         <View style={styles.colonne}>
@@ -87,7 +104,7 @@ export default function AccueilCoachs() {
 
           {/* 2. Le problème. */}
           <Section>
-            <Texte variante="titre" accessibilityRole="header">
+            <Texte variante="titre" accessibilityRole="header" niveauTitre={2}>
               Être bon coach ne suffit pas à remplir ton planning
             </Texte>
             <Texte variante="secondaire">
@@ -98,7 +115,7 @@ export default function AccueilCoachs() {
 
           {/* 3. La solution, en trois étapes numérotées. */}
           <Section>
-            <Texte variante="titre" accessibilityRole="header">
+            <Texte variante="titre" accessibilityRole="header" niveauTitre={2}>
               Trois étapes
             </Texte>
             {ETAPES.map((etape, index) => (
@@ -115,7 +132,7 @@ export default function AccueilCoachs() {
 
           {/* 4. La preuve : uniquement du vrai (le matching marche déjà), aucun avis inventé. */}
           <Section>
-            <Texte variante="titre" accessibilityRole="header">
+            <Texte variante="titre" accessibilityRole="header" niveauTitre={2}>
               Vois ce que voient tes futurs clients
             </Texte>
             <Texte variante="secondaire">
@@ -145,7 +162,7 @@ export default function AccueilCoachs() {
 
           {/* 6. Les questions fréquentes : les objections, avec une réponse courte. */}
           <Section>
-            <Texte variante="titre" accessibilityRole="header">
+            <Texte variante="titre" accessibilityRole="header" niveauTitre={2}>
               Questions fréquentes
             </Texte>
             {QUESTIONS.map(({ question, reponse }) => (
@@ -162,7 +179,7 @@ export default function AccueilCoachs() {
             onLayout={(evenement) => {
               positionFormulaire.current = evenement.nativeEvent.layout.y;
             }}>
-            <Texte variante="titre" accessibilityRole="header">
+            <Texte variante="titre" accessibilityRole="header" niveauTitre={2}>
               Sois parmi les premiers coachs sur FitMatch
             </Texte>
             <FormulaireListeAttente />

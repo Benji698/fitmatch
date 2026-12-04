@@ -7,12 +7,16 @@ import {
   Urbanist_600SemiBold,
   Urbanist_700Bold,
   Urbanist_800ExtraBold,
-  useFonts,
 } from '@expo-google-fonts/urbanist';
 import { Newsreader_500Medium, Newsreader_600SemiBold } from '@expo-google-fonts/newsreader';
+// useFonts vient d'expo-font (et non du paquet Google Fonts) : cette version sait
+// préparer les polices pendant la fabrication du site web, sans attendre. Sinon,
+// les pages générées pour Google seraient vides.
+import { useFonts } from 'expo-font';
 import { DefaultTheme, SplashScreen, Stack, ThemeProvider, type Theme } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
 import { SessionProvider, useSession } from '@/lib/session';
 import { couleurs, polices } from '@/theme/theme';
@@ -21,9 +25,9 @@ import { couleurs, polices } from '@/theme/theme';
 // (lien partagé vers une fiche coach, rechargement de la page sur le web…), Expo Router
 // place d'abord les onglets client EN DESSOUS. Ainsi, la flèche retour ramène toujours
 // vers les onglets au lieu de ne mener nulle part.
-export const unstable_settings = {
-  anchor: '(client)/(onglets)',
-};
+// Sur le web, pas d'ancre : le navigateur a son propre bouton retour, et sinon l'écran
+// d'accueil de l'app serait ajouté dans le HTML de chaque page (Google le lirait partout).
+export const unstable_settings = Platform.OS === 'web' ? {} : { anchor: '(client)/(onglets)' };
 
 // Garde l'écran de démarrage (logo) affiché tant qu'on n'a pas dit "c'est prêt".
 // Appelé en dehors du composant : il faut le faire le plus tôt possible.
