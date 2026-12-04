@@ -1,0 +1,19 @@
+# Fichiers que Git ne doit jamais enregistrer (dépôt FitMatch)
+
+# Secrets : les clés vont dans .env / .env.local, jamais sur GitHub
+.env
+.env*.local
+
+# Dossiers énormes ou générés automatiquement
+node_modules/
+mobile/dist/
+mobile/.expo/
+
+# Skills installés pour l'agent IA (gros dossiers téléchargés) et caches
+.agents/
+.claude/skills/
+.claude/settings.local.json
+mobile/.impeccable/
+
+# Fichiers ajoutés par macOS
+.DS_Store
