@@ -42,10 +42,11 @@ const QUESTIONS = [
 // l'adresse officielle (canonical) et l'aperçu lors d'un partage (og:…).
 // generateMetadata est appelée au moment de fabriquer le site : ces balises sont
 // donc écrites directement dans le fichier HTML de la page.
-// ⚠️ Titre et description provisoires : à ajuster avec les mots-clés choisis (flag D1).
-const TITRE = 'Trouver des clients quand on est coach sportif | FitMatch';
+// Mots-clés choisis au D1 (voir seo.md) : « trouver des clients coach sportif » et « coach sportif indépendant ».
+// Titre : 57 caractères (60 max). Description : 153 caractères (entre 120 et 155).
+const TITRE = 'Coach sportif indépendant : trouve des clients | FitMatch';
 const DESCRIPTION =
-  'Coach sportif ou bien-être ? FitMatch présente ta vitrine aux personnes qui cherchent ton sport, près de chez toi, à ton prix. 9,99 € par mois.';
+  'Coach sportif indépendant ? Trouve des clients près de chez toi : FitMatch montre ta vitrine à ceux qui cherchent ton sport, à ton prix. 9,99 € par mois.';
 
 export function generateMetadata(): Metadata {
   return {
@@ -95,8 +96,8 @@ export default function AccueilCoachs() {
               Des clients près de chez toi, qui cherchent exactement ce que tu proposes.
             </Texte>
             <Texte variante="secondaire">
-              FitMatch présente ta vitrine aux personnes qui cherchent ton sport, dans ton secteur, à ton prix. 9,99 € par
-              mois, 2 mois offerts au lancement.
+              Coach sportif indépendant ? FitMatch présente ta vitrine aux personnes qui cherchent ton sport, dans ton
+              secteur, à ton prix. 9,99 € par mois, 2 mois offerts au lancement.
             </Texte>
             <Bouton titre="Rejoindre la liste d’attente" onPress={allerAuFormulaire} />
             <Lien titre="Essayer l’app comme un client" onPress={essayerApp} />
