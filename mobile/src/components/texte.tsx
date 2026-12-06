@@ -31,36 +31,47 @@ export function Texte({ variante = 'corps', style, niveauTitre, ...reste }: Prop
   // "aria-level" est lu par la version web de React Native pour choisir h2, h3…
   // (il n'existe pas dans les types de React Native, d'où la conversion de type).
   const niveau = niveauTitre ? ({ 'aria-level': niveauTitre } as unknown as TextProps) : null;
+  // Si l'écran change la taille du texte (fontSize) sans donner de hauteur de ligne (lineHeight),
+  // la hauteur de ligne de la variante resterait trop petite et couperait le haut des lettres
+  // (ex. une note « 5,0 » en 28 px avec la hauteur de ligne de 23 px de « corps »).
+  // On calcule alors une hauteur de ligne adaptée : 1,3 fois la taille du texte.
+  const styleAplati = StyleSheet.flatten(style);
+  const hauteurAdaptee =
+    styleAplati?.fontSize && styleAplati.lineHeight === undefined
+      ? { lineHeight: Math.round(styleAplati.fontSize * 1.3) }
+      : null;
   // On combine le style de la variante avec un éventuel style passé en plus.
   // Le style passé en dernier gagne en cas de conflit.
-  return <Text style={[styles[variante], style]} {...reste} {...niveau} />;
+  return <Text style={[styles[variante], style, hauteurAdaptee]} {...reste} {...niveau} />;
 }
 
 // StyleSheet.create prépare les styles une seule fois, au chargement du fichier,
 // au lieu de recréer un objet à chaque affichage (meilleures performances).
 const styles = StyleSheet.create({
-  // Les titres sont en Oswald (police haute et serrée), le reste en Work Sans.
+  // Titres en Instrument Serif (police à empattements, fine) : on les écrit plus grand
+  // que la police du texte pour qu'ils gardent du poids. Le texte reste en Plus Jakarta Sans.
   grandTitre: {
-    fontFamily: polices.titre,
-    fontSize: tailles.grandTitre,
-    lineHeight: 38,
+    fontFamily: polices.serif,
+    fontSize: 40,
+    lineHeight: 44,
     color: couleurs.texte,
   },
   titre: {
-    fontFamily: polices.titre,
-    fontSize: tailles.titre + 2,
-    lineHeight: 32,
+    fontFamily: polices.serif,
+    fontSize: 34,
+    lineHeight: 38,
     color: couleurs.texte,
   },
   sousTitre: {
-    fontFamily: polices.titre,
-    fontSize: tailles.sousTitre + 1,
+    fontFamily: polices.serif,
+    fontSize: 25,
+    lineHeight: 30,
     color: couleurs.texte,
   },
-  // Nom d’un coach sur une carte : en Oswald, un peu plus grand que le texte courant.
+  // Nom d’un coach sur une carte : très gras, un peu plus grand que le texte courant.
   nom: {
     fontFamily: polices.titre,
-    fontSize: 18,
+    fontSize: 16,
     color: couleurs.texte,
   },
   corps: {
@@ -93,6 +104,6 @@ const styles = StyleSheet.create({
   lien: {
     fontFamily: polices.semiGras,
     fontSize: tailles.petit,
-    color: couleurs.accentTexte, // rouge brique
+    color: couleurs.accentTexte, // terre cuite foncée, lisible
   },
 });

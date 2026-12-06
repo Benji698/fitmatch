@@ -20,7 +20,7 @@ import { libelleObjectif, lireDernieresReponses } from '@/data/matching';
 import { useSession } from '@/lib/session';
 import { supabaseConfigure } from '@/lib/supabase';
 import { useChargement } from '@/lib/use-chargement';
-import { arrondis, couleurs, espaces, polices } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief } from '@/theme/theme';
 
 // Longueur minimale du message, pour éviter les demandes vides du type « salut ».
 const MESSAGE_MIN = 20;
@@ -46,7 +46,7 @@ export default function NouvelleDemande() {
   }
 
   if (chargement) {
-    return <ActivityIndicator color={couleurs.accent} style={styles.roue} />;
+    return <ActivityIndicator color={couleurs.accentTexte} style={styles.roue} />;
   }
 
   if (!coach) {
@@ -227,13 +227,12 @@ const styles = StyleSheet.create({
     padding: espaces.m,
     borderRadius: arrondis.carte,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   avatar: {
     width: 56,
     height: 56,
-    borderRadius: 8,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
     // Même dégradé que la carte coach, en attendant les vraies photos.
@@ -242,7 +241,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 20,
-    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
+    color: couleurs.texteSurAvatar, // initiales crème sur le carré vert sauge
   },
   rappelTexte: {
     flex: 1,

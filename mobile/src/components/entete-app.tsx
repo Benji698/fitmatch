@@ -45,8 +45,8 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   marque: {
-    fontFamily: polices.titre,
-    fontSize: 17,
+    fontFamily: polices.serifItalique, // logo en italique à empattements, style « Argile »
+    fontSize: 24,
     color: couleurs.texte,
   },
 });

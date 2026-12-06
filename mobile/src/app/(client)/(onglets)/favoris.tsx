@@ -79,7 +79,7 @@ function ListeFavoris({ idClient, margeHaut }: { idClient: string | null; margeH
 
       {/* ---------- Liste ---------- */}
       {chargement ? (
-        <ActivityIndicator color={couleurs.accent} style={styles.roue} />
+        <ActivityIndicator color={couleurs.accentTexte} style={styles.roue} />
       ) : erreur ? (
         <EtatVide
           titre="Impossible de charger tes favoris"
@@ -121,7 +121,7 @@ const LigneFavori = memo(function LigneFavori({ coach, idClient }: { coach: Coac
         accessibilityRole="button"
         accessibilityLabel={`Retirer ${coach.prenom} ${coach.nom} des favoris`}
         hitSlop={4}>
-        <Icone nom="favoriPlein" taille={20} couleur={couleurs.accent} />
+        <Icone nom="favoriPlein" taille={20} couleur={couleurs.surAccent} />
       </Pressable>
     </View>
   );
@@ -163,10 +163,9 @@ const styles = StyleSheet.create({
     borderRadius: (zoneTactile - 4) / 2,
     alignItems: 'center',
     justifyContent: 'center',
-    // Pastille verte : montre que le coach est bien en favori.
-    backgroundColor: couleurs.accentDoux,
-    borderWidth: 1,
-    borderColor: couleurs.accent,
+    // Pastille terre cuite pleine : montre que le coach est bien en favori.
+    backgroundColor: couleurs.accent,
+    boxShadow: '0 4px 10px rgba(180, 83, 58, 0.30)', // ombre chaude terre cuite
   },
   appuye: {
     opacity: 0.7,

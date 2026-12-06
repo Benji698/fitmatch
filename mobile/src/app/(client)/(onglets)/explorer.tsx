@@ -17,7 +17,7 @@ import { listerCoachs } from '@/data/coachs';
 import { DISCIPLINES_POPULAIRES, type CoachResume } from '@/data/demo';
 import { useEspaceBarreOnglets } from '@/components/barre-onglets';
 import { useChargement } from '@/lib/use-chargement';
-import { arrondis, couleurs, espaces, polices, tailles, zoneTactile } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief, tailles, zoneTactile } from '@/theme/theme';
 
 // Les tris proposés, dans l'ordre où le bouton les fait défiler.
 const TRIS = ['Pertinence', 'Mieux notés', 'Prix croissant'] as const;
@@ -173,7 +173,7 @@ export default function Explorer() {
 
       {/* ---------- Liste ---------- */}
       {chargement ? (
-        <ActivityIndicator color={couleurs.accent} style={styles.centre} />
+        <ActivityIndicator color={couleurs.accentTexte} style={styles.centre} />
       ) : erreur ? (
         <EtatVide
           titre="Impossible de charger les coachs"
@@ -226,13 +226,13 @@ const styles = StyleSheet.create({
     gap: 10,
     height: 52,
     paddingHorizontal: espaces.l,
-    borderRadius: arrondis.bouton,
+    borderRadius: arrondis.champ,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   champActif: {
-    borderColor: couleurs.accent, // contour orange quand une recherche est saisie (maquette)
+    borderWidth: 1.5,
+    borderColor: couleurs.accentTexte, // contour vert quand une recherche est saisie
   },
   saisie: {
     flex: 1,
@@ -248,8 +248,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordureForte,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   pastille: {
     position: 'absolute',
@@ -286,8 +285,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: espaces.m,
     borderRadius: arrondis.bouton,
-    borderWidth: 1,
-    borderColor: couleurs.bordureForte,
+    ...relief, // surface en relief (ombre douce + reflet)
     backgroundColor: couleurs.verreLeger,
   },
   texteTri: {

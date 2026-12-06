@@ -17,7 +17,7 @@ import { dateCourte, dateHeure, telephone } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { supabaseConfigure } from '@/lib/supabase';
 import { useChargement } from '@/lib/use-chargement';
-import { arrondis, boutonPlein, couleurs, espaces, polices, texteSurBouton, zoneTactile } from '@/theme/theme';
+import { arrondis, boutonPlein, couleurs, creux, espaces, polices, relief, texteSurBouton, zoneTactile } from '@/theme/theme';
 
 export default function DetailDemande() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -38,7 +38,7 @@ export default function DetailDemande() {
   }
 
   if (chargement && !demande) {
-    return <ActivityIndicator color={couleurs.accent} style={styles.roue} />;
+    return <ActivityIndicator color={couleurs.accentTexte} style={styles.roue} />;
   }
 
   if (erreur) {
@@ -128,7 +128,7 @@ function Contenu({ demande, onChange }: { demande: DemandeClient; onChange: () =
                 key={n}
                 nom="etoile"
                 taille={18}
-                couleur={n <= demande.monAvis!.note ? couleurs.accent : couleurs.bordureForte}
+                couleur={n <= demande.monAvis!.note ? couleurs.accentTexte : couleurs.bordureForte}
               />
             ))}
           </View>
@@ -213,7 +213,7 @@ function Suivi({ demande }: { demande: DemandeClient }) {
 function Coordonnees({ demande }: { demande: DemandeClient }) {
   const { donnees: coordonnees, chargement } = useChargement(() => lireCoordonnees(demande));
 
-  if (chargement) return <ActivityIndicator color={couleurs.accent} />;
+  if (chargement) return <ActivityIndicator color={couleurs.accentTexte} />;
   if (!coordonnees) return null;
 
   return (
@@ -273,7 +273,7 @@ function BoutonContact({ icone, libelle, valeur, action, ouvrir }: PropsContact)
         accessibilityRole="button"
         accessibilityState={{ expanded: ouvert }}
         accessibilityHint="Affiche les choix copier et contacter">
-        <Icone nom={icone} couleur={couleurs.accent} />
+        <Icone nom={icone} couleur={couleurs.accentTexte} />
         <Texte style={styles.flex}>{libelle}</Texte>
       </Pressable>
 
@@ -385,13 +385,12 @@ const styles = StyleSheet.create({
     padding: espaces.m,
     borderRadius: arrondis.carte,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   avatar: {
     width: 56,
     height: 56,
-    borderRadius: 8,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.avatar, // carré noir des initiales
@@ -399,7 +398,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 20,
-    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
+    color: couleurs.texteSurAvatar, // initiales crème sur le carré vert sauge
   },
   suivi: {
     gap: 0,
@@ -426,8 +425,7 @@ const styles = StyleSheet.create({
     backgroundColor: couleurs.texteDiscret,
   },
   pastilleAVenir: {
-    borderWidth: 2,
-    borderColor: couleurs.bordureForte,
+    ...creux, // rond ou case vide : creusé dans le fond
   },
   trait: {
     flex: 1,
@@ -457,11 +455,11 @@ const styles = StyleSheet.create({
   contact: {
     borderRadius: arrondis.champ,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   contactOuvert: {
-    borderColor: couleurs.accent, // la bulle dépliée ressort en orange
+    borderWidth: 1.5,
+    borderColor: couleurs.accentTexte, // la bulle dépliée ressort en vert
   },
   ligneContact: {
     flexDirection: 'row',
@@ -484,18 +482,17 @@ const styles = StyleSheet.create({
     gap: espaces.s,
     minHeight: zoneTactile,
     borderRadius: arrondis.bouton,
-    borderWidth: 1,
-    borderColor: couleurs.bordureForte,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   boutonChoixPrincipal: {
-    ...boutonPlein, // même aplat rouge brique que les autres boutons principaux
+    ...boutonPlein, // même aplat terre cuite que les autres boutons principaux
   },
   texteChoix: {
     fontFamily: polices.semiGras,
     fontSize: 15,
   },
   texteChoixPrincipal: {
-    ...texteSurBouton, // texte blanc sur le rouge brique
+    ...texteSurBouton, // texte crème sur la terre cuite
   },
   boutons: {
     gap: espaces.s,

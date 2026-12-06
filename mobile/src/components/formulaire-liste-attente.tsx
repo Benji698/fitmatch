@@ -6,7 +6,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { Bouton } from '@/components/bouton';
 import { Texte } from '@/components/texte';
 import { EMAIL_CONTACT, emailValide, inscrireListeAttente } from '@/data/liste-attente';
-import { arrondis, couleurs, espaces, polices, tailles } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief, tailles } from '@/theme/theme';
 
 // Les 4 états possibles du formulaire.
 type Etat = 'saisie' | 'envoi' | 'inscrit' | 'echec';
@@ -57,7 +57,7 @@ export function FormulaireListeAttente() {
         autoCorrect={false}
         autoComplete="email"
         inputMode="email"
-        selectionColor={couleurs.accent}
+        selectionColor={couleurs.accentTexte}
         style={[styles.champ, erreur ? styles.champErreur : null]}
       />
       {erreur ? (
@@ -91,13 +91,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: espaces.l,
     borderRadius: arrondis.bouton,
     backgroundColor: couleurs.fondPanneau,
-    borderWidth: 1,
-    borderColor: couleurs.bordureForte,
+    ...relief, // surface en relief (ombre douce + reflet)
     fontFamily: polices.normal,
     fontSize: tailles.corps, // 16 px : sous cette taille, l'iPhone zoome sur le champ
     color: couleurs.texte,
   },
   champErreur: {
+    borderWidth: 1.5,
     borderColor: couleurs.erreur,
   },
   erreur: {

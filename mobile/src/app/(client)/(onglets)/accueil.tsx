@@ -16,7 +16,7 @@ import { listerCoachs } from '@/data/coachs';
 import { DISCIPLINES_POPULAIRES } from '@/data/demo';
 import { useChargement } from '@/lib/use-chargement';
 import { useSession } from '@/lib/session';
-import { arrondis, couleurs, espaces, zoneTactile } from '@/theme/theme';
+import { arrondis, couleurs, espaces, relief, zoneTactile } from '@/theme/theme';
 
 export default function Accueil() {
   const { session } = useSession();
@@ -86,7 +86,7 @@ export default function Accueil() {
         {coachs ? (
           coachs.slice(0, 3).map((coach) => <CarteCoach key={coach.id} coach={coach} />)
         ) : (
-          <ActivityIndicator color={couleurs.accent} />
+          <ActivityIndicator color={couleurs.accentTexte} />
         )}
       </View>
       <Bouton titre="Voir tous les coachs" style="secondaire" onPress={() => router.navigate('/explorer')} />
@@ -105,8 +105,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   recherche: {
     flexDirection: 'row',
@@ -114,10 +113,9 @@ const styles = StyleSheet.create({
     gap: espaces.s,
     height: 52,
     paddingHorizontal: espaces.l,
-    borderRadius: arrondis.bouton,
+    borderRadius: arrondis.champ,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   ligneDefilante: {
     marginHorizontal: -espaces.xl,

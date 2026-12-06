@@ -2,7 +2,7 @@
 // qui regroupe des informations (un coach, une demande, un récapitulatif…).
 import { StyleSheet, View, type ViewProps } from 'react-native';
 
-import { arrondis, couleurs, espaces } from '@/theme/theme';
+import { arrondis, couleurs, espaces, relief } from '@/theme/theme';
 
 export function Carte({ style, ...reste }: ViewProps) {
   return <View style={[styles.carte, style]} {...reste} />;
@@ -11,8 +11,7 @@ export function Carte({ style, ...reste }: ViewProps) {
 const styles = StyleSheet.create({
   carte: {
     backgroundColor: couleurs.verre,
-    borderColor: couleurs.bordure,
-    borderWidth: 1,
+    ...relief, // surface en relief (ombre douce + reflet)
     borderRadius: arrondis.carte,
     padding: espaces.l,
     gap: espaces.m,

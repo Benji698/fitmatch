@@ -13,7 +13,7 @@ import { LIEN_PAIEMENT_STRIPE } from '@/data/abonnement';
 import { Texte } from '@/components/texte';
 import { EMAIL_CONTACT } from '@/data/liste-attente';
 import { ADRESSE_SITE } from '@/data/site';
-import { arrondis, couleurs, espaces, polices } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief } from '@/theme/theme';
 
 // Les trois étapes de la section « Comment ça marche ».
 const ETAPES = [
@@ -240,8 +240,8 @@ const styles = StyleSheet.create({
     borderBottomColor: couleurs.bordure,
   },
   marque: {
-    fontFamily: polices.titre,
-    fontSize: 20,
+    fontFamily: polices.serifItalique, // logo en italique à empattements, style « Argile »
+    fontSize: 26,
     color: couleurs.texte,
   },
   boutonEntete: {
@@ -250,12 +250,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: espaces.l,
     borderRadius: arrondis.bouton,
     borderWidth: 1,
-    borderColor: couleurs.accent,
+    borderColor: couleurs.accentTexte,
   },
   texteBoutonEntete: {
     fontFamily: polices.moyen,
     fontSize: 14,
-    color: couleurs.accent,
+    color: couleurs.accentTexte,
   },
   promesse: {
     // Un peu plus petit que le grand titre de l'app : la promesse tient en 3 lignes sur un petit téléphone.
@@ -296,8 +296,7 @@ const styles = StyleSheet.create({
     gap: espaces.s,
     padding: espaces.xl,
     borderRadius: arrondis.carte,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
     backgroundColor: couleurs.fondPanneau,
   },
   lignePrix: {

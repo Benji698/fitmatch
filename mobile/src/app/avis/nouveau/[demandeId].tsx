@@ -17,7 +17,7 @@ import { dateHeure } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { supabaseConfigure } from '@/lib/supabase';
 import { useChargement } from '@/lib/use-chargement';
-import { arrondis, couleurs, espaces, polices, zoneTactile } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief, zoneTactile } from '@/theme/theme';
 
 // Les 5 notes possibles et le mot affiché sous les étoiles pour chacune.
 const NOTES = [1, 2, 3, 4, 5] as const;
@@ -58,7 +58,7 @@ export default function NouvelAvis() {
   }
 
   if (chargement) {
-    return <ActivityIndicator color={couleurs.accent} style={styles.roue} />;
+    return <ActivityIndicator color={couleurs.accentTexte} style={styles.roue} />;
   }
 
   if (!demande) {
@@ -198,7 +198,7 @@ function Formulaire({ demande, auteur }: { demande: DemandeClient; auteur: strin
                 nom="etoile"
                 taille={36}
                 // Étoiles remplies jusqu'à la note choisie, éteintes après.
-                couleur={valeur <= note ? couleurs.accent : couleurs.bordureForte}
+                couleur={valeur <= note ? couleurs.accentTexte : couleurs.bordureForte}
               />
             </Pressable>
           ))}
@@ -244,13 +244,12 @@ const styles = StyleSheet.create({
     padding: espaces.m,
     borderRadius: arrondis.carte,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   avatar: {
     width: 56,
     height: 56,
-    borderRadius: 8,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.avatar, // carré noir des initiales
@@ -258,7 +257,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 20,
-    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
+    color: couleurs.texteSurAvatar, // initiales crème sur le carré vert sauge
   },
   rappelTexte: {
     flex: 1,

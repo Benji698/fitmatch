@@ -11,7 +11,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Bouton } from '@/components/bouton';
 import { Texte } from '@/components/texte';
 import { EMAIL_CONTACT } from '@/data/liste-attente';
-import { arrondis, couleurs, espaces } from '@/theme/theme';
+import { arrondis, couleurs, espaces, relief } from '@/theme/theme';
 
 // noindex : cette page ne doit jamais apparaître dans Google. Un inconnu qui
 // tomberait dessus croirait avoir payé. (Elle est aussi absente du sitemap.)
@@ -76,8 +76,7 @@ const styles = StyleSheet.create({
     gap: espaces.xs,
     padding: espaces.l,
     borderRadius: arrondis.carte,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
     backgroundColor: couleurs.fondPanneau,
   },
   aide: {

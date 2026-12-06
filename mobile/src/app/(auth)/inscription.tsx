@@ -9,7 +9,7 @@ import { ChampTexte } from '@/components/champ-texte';
 import { Ecran } from '@/components/ecran';
 import { Texte } from '@/components/texte';
 import { supabase } from '@/lib/supabase';
-import { couleurs, espaces } from '@/theme/theme';
+import { couleurs, creux, espaces } from '@/theme/theme';
 
 type RoleInscription = 'client' | 'coach';
 
@@ -123,12 +123,11 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: 7,
-    borderWidth: 2,
-    borderColor: couleurs.bordureForte,
+    ...creux, // rond ou case vide : creusé dans le fond
   },
   caseCochee: {
     backgroundColor: couleurs.accent,
-    borderColor: couleurs.accent,
+    boxShadow: 'none', // une fois cochée, la case n'est plus creusée
   },
   texteCase: {
     flex: 1,

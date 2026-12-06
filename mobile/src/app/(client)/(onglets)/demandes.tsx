@@ -117,7 +117,7 @@ function ListeDemandes({ idClient, margeHaut }: { idClient: string | null; marge
       {/* ---------- Liste ---------- */}
       {/* La roue ne s'affiche qu'au premier chargement : en rechargeant, on garde l'ancienne liste à l'écran. */}
       {chargement && !demandes ? (
-        <ActivityIndicator color={couleurs.accent} style={styles.roue} />
+        <ActivityIndicator color={couleurs.accentTexte} style={styles.roue} />
       ) : erreur ? (
         <EtatVide
           titre="Impossible de charger tes demandes"

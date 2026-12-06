@@ -8,7 +8,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Texte } from '@/components/texte';
 import type { DemandeClient, EtapeDemande } from '@/data/demandes';
 import { dateCourte, dateHeure } from '@/lib/format';
-import { arrondis, boutonPlein, couleurs, espaces, polices, texteSurBouton } from '@/theme/theme';
+import { arrondis, boutonPlein, couleurs, espaces, polices, relief, texteSurBouton } from '@/theme/theme';
 
 // Texte du badge selon l'étape. Fonction hors du composant : elle n'est pas recréée à chaque affichage.
 function libelleEtape(etape: EtapeDemande, dateRendezVous: string | null): string {
@@ -83,11 +83,11 @@ const styles = StyleSheet.create({
     padding: espaces.l,
     borderRadius: arrondis.carte,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   carteAvis: {
-    borderColor: couleurs.accent, // la carte qui attend une action ressort en orange
+    borderWidth: 1.5,
+    borderColor: couleurs.accentTexte, // la carte qui attend une action ressort en vert
   },
   appuyee: {
     opacity: 0.85,
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 48,
     height: 48,
-    borderRadius: 6,
+    borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.avatar, // carré noir des initiales
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 17,
-    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
+    color: couleurs.texteSurAvatar, // initiales crème sur le carré vert sauge
   },
   infos: {
     flex: 1,
@@ -139,12 +139,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: arrondis.bouton,
-    ...boutonPlein, // même aplat rouge brique que les autres boutons principaux
+    ...boutonPlein, // même aplat terre cuite que les autres boutons principaux
   },
 
   texteBoutonAvis: {
     fontFamily: polices.gras,
     fontSize: 15,
-    ...texteSurBouton, // texte blanc sur le rouge brique
+    ...texteSurBouton, // texte crème sur la terre cuite
   },
 });

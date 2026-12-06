@@ -22,7 +22,7 @@ export default function ResultatsMatching() {
   const refaire = () => router.replace('/matching');
 
   if (chargement) {
-    return <ActivityIndicator color={couleurs.accent} style={styles.roue} />;
+    return <ActivityIndicator color={couleurs.accentTexte} style={styles.roue} />;
   }
 
   if (erreur || !resultats) {
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     color: couleurs.texte, // texte foncé sur la pastille légère
   },
   texteScorePlein: {
-    color: couleurs.surAccent, // texte blanc sur la pastille rouge brique
+    color: couleurs.surAccent, // texte crème sur la pastille terre cuite
   },
   raison: {
     flex: 1, // une raison trop longue est coupée avec « … » au lieu de déborder

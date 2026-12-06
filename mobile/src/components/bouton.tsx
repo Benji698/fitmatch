@@ -1,11 +1,11 @@
-// Bouton aux angles légèrement arrondis (style « Club de sport »).
+// Bouton très arrondi, en relief (style « Relief doux »).
 // Trois styles :
-// - "principal" : aplat rouge brique, pour l'action la plus importante de l'écran (une seule par écran)
-// - "secondaire" : fond blanc et liseré gris, pour une action alternative
+// - "principal" : aplat terre cuite, pour l'action la plus importante de l'écran (une seule par écran)
+// - "secondaire" : surface claire en relief, pour une action alternative
 // - "discret" : simple texte, pour un lien peu important
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 
-import { arrondis, boutonPlein, couleurs, polices, tailles, texteSurBouton } from '@/theme/theme';
+import { arrondis, boutonPlein, couleurs, polices, relief, tailles, texteSurBouton } from '@/theme/theme';
 
 type Props = {
   titre: string;
@@ -47,8 +47,7 @@ const styles = StyleSheet.create({
     ...boutonPlein,
   },
   secondaire: {
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
     backgroundColor: couleurs.verre,
   },
   discret: {
@@ -62,11 +61,11 @@ const styles = StyleSheet.create({
     fontSize: tailles.corps,
   },
   textePrincipal: {
-    fontFamily: polices.moyen,
-    ...texteSurBouton, // texte blanc sur le rouge brique
+    fontFamily: polices.extraGras,
+    ...texteSurBouton, // texte crème sur la terre cuite
   },
   texteAutre: {
-    fontFamily: polices.moyen,
+    fontFamily: polices.gras,
     color: couleurs.texte,
   },
 });

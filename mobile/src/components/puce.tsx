@@ -2,7 +2,7 @@
 // Utilisée pour choisir des disciplines, des filtres, des publics…
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { arrondis, couleurs, polices, tailles } from '@/theme/theme';
+import { arrondis, couleurs, polices, reliefLeger, tailles } from '@/theme/theme';
 
 type Props = {
   libelle: string;
@@ -29,18 +29,17 @@ const styles = StyleSheet.create({
   puce: {
     height: 38,
     paddingHorizontal: 14,
-    borderRadius: arrondis.bouton,
-    borderWidth: 1,
+    borderRadius: arrondis.puce,
     justifyContent: 'center',
   },
-  // Puce sélectionnée : noir plein, comme dans la direction artistique.
+  // Puce sélectionnée : presque noire, posée à plat.
   active: {
-    borderColor: couleurs.selection,
     backgroundColor: couleurs.selection,
   },
+  // Puce non sélectionnée : petite surface en relief.
   inactive: {
-    borderColor: couleurs.bordure,
     backgroundColor: couleurs.verre,
+    ...reliefLeger,
   },
   texte: {
     fontSize: tailles.petit,

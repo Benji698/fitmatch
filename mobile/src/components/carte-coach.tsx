@@ -9,7 +9,7 @@ import { Icone } from '@/components/icone';
 import { Texte } from '@/components/texte';
 import type { CoachResume } from '@/data/demo';
 import { note, prix } from '@/lib/format';
-import { arrondis, couleurs, espaces, polices } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief } from '@/theme/theme';
 
 type Props = {
   coach: CoachResume;
@@ -40,7 +40,7 @@ export const CarteCoach = memo(function CarteCoach({ coach }: Props) {
             <Texte variante="nom" numberOfLines={1} style={styles.texteNom}>
               {`${coach.prenom} ${coach.nom}`}
             </Texte>
-            {coach.proVerifie ? <Icone nom="verifie" taille={16} couleur={couleurs.accent} /> : null}
+            {coach.proVerifie ? <Icone nom="verifie" taille={16} couleur={couleurs.accentTexte} /> : null}
           </View>
           {coach.prixDepuis !== null ? (
             <Texte variante="corpsGras">{`dès ${prix(coach.prixDepuis)}`}</Texte>
@@ -85,8 +85,7 @@ const styles = StyleSheet.create({
     borderRadius: arrondis.carte,
     borderCurve: 'continuous', // coins arrondis "à la Apple", plus doux
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   appuyee: {
     backgroundColor: couleurs.verreFort,
@@ -94,7 +93,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 64,
     height: 64,
-    borderRadius: 8,
+    borderRadius: 20,
     borderCurve: 'continuous',
     backgroundColor: couleurs.avatar, // carré noir des initiales
     alignItems: 'center',
@@ -103,7 +102,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 24,
-    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
+    color: couleurs.texteSurAvatar, // initiales crème sur le carré vert sauge
   },
   infos: {
     flex: 1, // prend toute la place restante à droite de l'avatar

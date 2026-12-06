@@ -17,7 +17,7 @@ import { duree, note, prix } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { supabaseConfigure } from '@/lib/supabase';
 import { useChargement } from '@/lib/use-chargement';
-import { arrondis, couleurs, espaces, polices, tailles, zoneTactile } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief, tailles, zoneTactile } from '@/theme/theme';
 
 const ONGLETS = ['Profil', 'Parcours', 'Formules', 'Avis'] as const;
 type Onglet = (typeof ONGLETS)[number];
@@ -33,7 +33,7 @@ export default function FicheCoach() {
   if (chargement) {
     return (
       <View style={[styles.fond, styles.centre]}>
-        <ActivityIndicator color={couleurs.accent} />
+        <ActivityIndicator color={couleurs.accentTexte} />
       </View>
     );
   }
@@ -142,7 +142,7 @@ function Vitrine({ coach, retour }: { coach: Coach; retour: () => void }) {
             ) : null}
             {coach.proVerifie ? (
               <View style={[styles.puce, styles.puceAccent]}>
-                <Icone nom="verifie" taille={14} couleur={couleurs.accent} />
+                <Icone nom="verifie" taille={14} couleur={couleurs.accentTexte} />
                 <Texte style={[styles.textePuce, styles.textePuceAccent]}>Pro vérifié</Texte>
               </View>
             ) : null}
@@ -211,7 +211,7 @@ function BoutonRond({
 }) {
   return (
     <Pressable onPress={onPress} style={styles.boutonRond} accessibilityRole="button" accessibilityLabel={libelle}>
-      <Icone nom={icone} taille={20} couleur={actif ? couleurs.accent : couleurs.texte} />
+      <Icone nom={icone} taille={20} couleur={actif ? couleurs.accentTexte : couleurs.texte} />
     </Pressable>
   );
 }
@@ -278,7 +278,7 @@ function OngletParcours({ coach }: { coach: Coach }) {
             {/* On affiche honnêtement ce qui a été vérifié par FitMatch, et ce qui ne l'est pas. */}
             {formation.verifiee ? (
               <View style={[styles.puce, styles.puceAccent]}>
-                <Icone nom="verifie" taille={14} couleur={couleurs.accent} />
+                <Icone nom="verifie" taille={14} couleur={couleurs.accentTexte} />
                 <Texte style={[styles.textePuce, styles.textePuceAccent]}>Vérifié</Texte>
               </View>
             ) : (
@@ -336,7 +336,7 @@ function OngletAvis({ coach }: { coach: Coach }) {
   return (
     <View style={styles.section}>
       <View style={styles.resumeAvis}>
-        <Icone nom="etoile" taille={22} couleur={couleurs.accent} />
+        <Icone nom="etoile" taille={22} couleur={couleurs.accentTexte} />
         <Texte style={styles.grandeNote}>{note(moyenne)}</Texte>
         <Texte variante="secondaire">{`sur 5 · ${coach.avis.length} avis`}</Texte>
       </View>
@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 84,
     height: 84,
-    borderRadius: 10,
+    borderRadius: 26,
     borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
   grandesInitiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 30,
-    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
+    color: couleurs.texteSurAvatar, // initiales crème sur le carré vert sauge
   },
 
   panneau: {
@@ -407,11 +407,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: espaces.m,
     paddingVertical: 5,
     borderRadius: arrondis.bouton,
-    borderWidth: 1,
-    borderColor: couleurs.bordureForte,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   puceAccent: {
-    borderColor: couleurs.accent,
+    backgroundColor: couleurs.succesFond, // badges « vérifié » : fond sauge pâle
   },
   textePuce: {
     fontFamily: polices.semiGras,
@@ -419,7 +418,7 @@ const styles = StyleSheet.create({
     color: couleurs.texte,
   },
   textePuceAccent: {
-    color: couleurs.accentTexte,
+    color: couleurs.succes, // vert sauge foncé sur le fond sauge pâle
   },
   titre: {
     flex: 1, // le nom prend la place à droite de l'avatar et passe à la ligne si besoin
@@ -432,9 +431,8 @@ const styles = StyleSheet.create({
     gap: 14,
     padding: 10,
     paddingRight: espaces.l,
-    borderRadius: arrondis.bouton,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    borderRadius: arrondis.carte,
+    ...relief, // surface en relief (ombre douce + reflet)
     backgroundColor: couleurs.verreLeger,
   },
   iconeInfo: {
@@ -451,8 +449,7 @@ const styles = StyleSheet.create({
     padding: 4,
     borderRadius: arrondis.bouton,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   onglet: {
     flex: 1, // les 4 onglets se partagent la largeur à parts égales
@@ -491,8 +488,7 @@ const styles = StyleSheet.create({
     borderRadius: arrondis.carte,
     borderCurve: 'continuous',
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   resumeAvis: {
     flexDirection: 'row',
@@ -531,8 +527,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   pied: {
     position: 'absolute',

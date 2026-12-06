@@ -4,7 +4,7 @@
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { Texte } from '@/components/texte';
-import { arrondis, couleurs, espaces, polices, tailles } from '@/theme/theme';
+import { arrondis, couleurs, espaces, polices, relief, tailles } from '@/theme/theme';
 
 type Props = TextInputProps & {
   libelle: string;
@@ -23,7 +23,7 @@ export function ChampTexte({ libelle, erreur, style, ...reste }: Props) {
         accessibilityLabel={libelle}
         placeholderTextColor={couleurs.texteDiscret}
         // Couleur du curseur et de la sélection de texte.
-        selectionColor={couleurs.accent}
+        selectionColor={couleurs.accentTexte}
         style={[
           styles.champ,
           reste.multiline ? styles.champMultiligne : null,
@@ -57,8 +57,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: espaces.l,
     borderRadius: arrondis.champ,
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
     color: couleurs.texte,
     fontFamily: polices.normal,
     // 16 minimum : en dessous, le navigateur web zoome automatiquement sur le champ.
@@ -75,6 +74,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   champErreur: {
+    borderWidth: 1.5,
     borderColor: couleurs.erreur,
   },
   erreur: {

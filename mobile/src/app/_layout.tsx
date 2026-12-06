@@ -2,13 +2,16 @@
 // Il charge la police, garde l'écran de démarrage le temps du chargement,
 // partage la session et déclare la pile de navigation principale.
 import {
-  WorkSans_400Regular,
-  WorkSans_500Medium,
-  WorkSans_600SemiBold,
-  WorkSans_700Bold,
-  WorkSans_800ExtraBold,
-} from '@expo-google-fonts/work-sans';
-import { Oswald_500Medium, Oswald_600SemiBold } from '@expo-google-fonts/oswald';
+  InstrumentSerif_400Regular,
+  InstrumentSerif_400Regular_Italic,
+} from '@expo-google-fonts/instrument-serif';
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 // useFonts vient d'expo-font (et non du paquet Google Fonts) : cette version sait
 // préparer les polices pendant la fabrication du site web, sans attendre. Sinon,
 // les pages générées pour Google seraient vides.
@@ -39,7 +42,7 @@ const themeFitMatch: Theme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    primary: couleurs.accent,
+    primary: couleurs.accentTexte,
     background: couleurs.fond,
     card: couleurs.fond,
     text: couleurs.texte,
@@ -51,15 +54,15 @@ export default function LayoutRacine() {
   // useFonts charge les fichiers de police. "policesPretes" passe à true une fois fini.
   // (On utilise useFonts plutôt que le plugin de configuration pour rester compatible Expo Go.)
   const [policesPretes, erreurPolices] = useFonts({
-    // Work Sans : texte courant.
-    WorkSans_400Regular,
-    WorkSans_500Medium,
-    WorkSans_600SemiBold,
-    WorkSans_700Bold,
-    WorkSans_800ExtraBold,
-    // Oswald : titres (style « Club de sport »).
-    Oswald_500Medium,
-    Oswald_600SemiBold,
+    // Style « Argile » : Instrument Serif pour les grands titres et le logo,
+    // Plus Jakarta Sans pour tout le reste.
+    InstrumentSerif_400Regular,
+    InstrumentSerif_400Regular_Italic,
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
   });
 
   // Tant que les polices ne sont pas là, on n'affiche rien (l'écran de démarrage reste visible).
@@ -95,7 +98,7 @@ function Navigation() {
         // Par défaut, une barre de titre native avec bouton retour, aux couleurs de l'app.
         headerStyle: { backgroundColor: couleurs.fond },
         headerTintColor: couleurs.texte, // couleur du bouton retour
-        headerTitleStyle: { fontFamily: polices.titre, fontSize: 20 }, // titre en Oswald
+        headerTitleStyle: { fontFamily: polices.serif, fontSize: 22 }, // titre en Instrument Serif
         headerShadowVisible: false, // pas de trait sous la barre
         headerBackButtonDisplayMode: 'minimal', // flèche seule, sans le nom de l'écran précédent
         contentStyle: { backgroundColor: couleurs.fond },

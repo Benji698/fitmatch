@@ -23,7 +23,7 @@ import {
   type Reponses,
   versParametres,
 } from '@/data/matching';
-import { arrondis, couleurs, espaces, zoneTactile } from '@/theme/theme';
+import { arrondis, couleurs, creux, espaces, relief, zoneTactile } from '@/theme/theme';
 
 const NB_QUESTIONS = 5;
 
@@ -153,12 +153,12 @@ function ListeUnique({ choix, valeur, onChoisir }: { choix: Choix[]; valeur: str
             style={({ pressed }) => [styles.option, choisi ? styles.optionChoisie : null, pressed ? styles.appuye : null]}
             accessibilityRole="radio"
             accessibilityState={{ checked: choisi }}>
-            <Texte variante={choisi ? 'corpsGras' : 'corps'} style={styles.texteOption}>
+            <Texte variante={choisi ? 'corpsGras' : 'corps'} style={[styles.texteOption, choisi ? styles.texteChoisi : null]}>
               {option.libelle}
             </Texte>
             {/* Rond à droite : plein et coché quand la réponse est choisie. */}
             <View style={[styles.rond, choisi ? styles.rondChoisi : null]}>
-              {choisi ? <Icone nom="valider" taille={14} couleur={couleurs.surAccent} /> : null}
+              {choisi ? <Icone nom="valider" taille={14} couleur={couleurs.accent} /> : null}
             </View>
           </Pressable>
         );
@@ -206,8 +206,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   progression: {
     flex: 1, // la barre prend toute la place à droite de la croix
@@ -231,28 +230,29 @@ const styles = StyleSheet.create({
     borderRadius: arrondis.carte,
     borderCurve: 'continuous',
     backgroundColor: couleurs.verre,
-    borderWidth: 1,
-    borderColor: couleurs.bordure,
+    ...relief, // surface en relief (ombre douce + reflet)
   },
   optionChoisie: {
-    borderColor: couleurs.accent, // la réponse choisie ressort en rouge brique
-    backgroundColor: couleurs.accentDoux,
+    backgroundColor: couleurs.accent, // la réponse choisie se remplit de terre cuite
   },
   texteOption: {
     flex: 1, // le texte prend la place, le rond reste collé à droite
+  },
+  texteChoisi: {
+    color: couleurs.surAccent, // texte crème sur la terre cuite
   },
   rond: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: couleurs.bordureForte,
+    ...creux, // rond ou case vide : creusé dans le fond
     alignItems: 'center',
     justifyContent: 'center',
   },
   rondChoisi: {
-    borderColor: couleurs.accent,
-    backgroundColor: couleurs.accent,
+    // Rond coché : rond crème avec la coche terre cuite dedans.
+    boxShadow: 'none',
+    backgroundColor: couleurs.surAccent,
   },
   puces: {
     flexDirection: 'row',
