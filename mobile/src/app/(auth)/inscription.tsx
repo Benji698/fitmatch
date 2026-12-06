@@ -56,7 +56,7 @@ export default function Inscription() {
     setChargement(false);
 
     if (error) {
-      setErreur("Impossible de créer le compte. Vérifie l'e-mail ou réessaie plus tard.");
+      setErreur("Impossible de créer le compte. Vérifie l’e-mail ou réessaie plus tard.");
       return;
     }
     router.replace({ pathname: '/verifier-email', params: { email: email.trim(), role } });

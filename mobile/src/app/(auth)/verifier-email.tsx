@@ -32,7 +32,7 @@ export default function VerifierEmail() {
       piedDePage={
         <>
           <Bouton titre="Renvoyer l'e-mail" onPress={renvoyer} style="secondaire" />
-          <Bouton titre="J'ai validé, me connecter" style="discret" onPress={() => router.replace('/connexion')} />
+          <Bouton titre="J’ai validé, me connecter" style="discret" onPress={() => router.replace('/connexion')} />
         </>
       }>
       <Texte variante="titre">Vérifie ta boîte mail</Texte>

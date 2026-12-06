@@ -10,12 +10,12 @@ FitMatch — bouton : « Rejoindre la liste »
 ## 1. Haut de page
 **Titre (la promesse)** : Des clients près de chez toi, qui cherchent exactement ce que tu proposes.
 
-**Sous-titre** : FitMatch présente ta vitrine aux personnes qui cherchent ton sport, dans ton secteur, à ton prix. 9,99 € par mois, 2 mois offerts au lancement.
+**Sous-titre** : FitMatch présente ta vitrine aux personnes qui cherchent un coach comme toi, près de chez elles et dans leur budget. 9,99 € par mois, 2 mois offerts au lancement.
 
 **Bouton** : Rejoindre la liste d'attente — lien : Essayer l'app comme un client
 
 ## 2. Le problème
-**Titre** : Être bon coach ne suffit pas à remplir ton planning
+**Titre** : Être un bon coach ne suffit pas à remplir ton planning
 
 Publier sur Instagram, compter sur le bouche-à-oreille, attendre que ça prenne : en attendant, ce sont des créneaux vides.
 
@@ -29,7 +29,7 @@ Publier sur Instagram, compter sur le bouche-à-oreille, attendre que ça prenne
 3. Tu reçois les demandes des clients qui te correspondent.
 
 ## 4. La preuve (uniquement du vrai)
-**Titre** : Vois ce que voient tes futurs clients
+**Titre** : Découvre FitMatch côté client
 
 Le matching fonctionne déjà. Fais le questionnaire et regarde comment les coachs sont classés.
 

@@ -22,7 +22,7 @@ export default function ProfilClient() {
         <EnteteApp />
         <Texte variante="titre">Profil</Texte>
         <EtatVide
-          titre="Tu n'es pas connecté"
+          titre="Tu n’es pas connecté"
           message="Crée un compte pour enregistrer tes coachs favoris, envoyer des demandes et laisser des avis."
           action={{ titre: 'Se connecter', onPress: () => router.push('/connexion') }}
         />

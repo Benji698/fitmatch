@@ -16,7 +16,7 @@ export function EnteteApp({ droite }: { droite?: ReactNode }) {
         onPress={() => router.navigate('/accueil')}
         style={({ pressed }) => [styles.nom, pressed ? styles.appuye : null]}
         accessibilityRole="link"
-        accessibilityLabel="FitMatch, retour à l'accueil"
+        accessibilityLabel="FitMatch, retour à l’accueil"
         hitSlop={8}>
         <Text style={styles.marque}>FitMatch</Text>
       </Pressable>

@@ -96,8 +96,8 @@ export default function AccueilCoachs() {
               Des clients près de chez toi, qui cherchent exactement ce que tu proposes.
             </Texte>
             <Texte variante="secondaire">
-              Coach sportif indépendant ? FitMatch présente ta vitrine aux personnes qui cherchent ton sport, dans ton
-              secteur, à ton prix. 9,99 € par mois, 2 mois offerts au lancement.
+              Coach sportif indépendant ? FitMatch présente ta vitrine aux personnes qui cherchent un coach comme toi,
+              près de chez elles et dans leur budget. 9,99 € par mois, 2 mois offerts au lancement.
             </Texte>
             <Bouton titre="Rejoindre la liste d’attente" onPress={allerAuFormulaire} />
             <Lien titre="Essayer l’app comme un client" onPress={essayerApp} />
@@ -106,7 +106,7 @@ export default function AccueilCoachs() {
           {/* 2. Le problème. */}
           <Section>
             <Texte variante="titre" accessibilityRole="header" niveauTitre={2}>
-              Être bon coach ne suffit pas à remplir ton planning
+              Être un bon coach ne suffit pas à remplir ton planning
             </Texte>
             <Texte variante="secondaire">
               Publier sur Instagram, compter sur le bouche-à-oreille, attendre que ça prenne : en attendant, ce sont des
@@ -134,7 +134,7 @@ export default function AccueilCoachs() {
           {/* 4. La preuve : uniquement du vrai (le matching marche déjà), aucun avis inventé. */}
           <Section>
             <Texte variante="titre" accessibilityRole="header" niveauTitre={2}>
-              Vois ce que voient tes futurs clients
+              Découvre FitMatch côté client
             </Texte>
             <Texte variante="secondaire">
               Le matching fonctionne déjà. Fais le questionnaire et regarde comment les coachs sont classés.
@@ -258,9 +258,10 @@ const styles = StyleSheet.create({
     color: couleurs.accentTexte,
   },
   promesse: {
-    // Un peu plus petit que le grand titre de l'app : la promesse tient en 3 lignes sur un petit téléphone.
-    fontSize: 25,
-    lineHeight: 30,
+    // La promesse est le titre principal de la page : plus grande que les titres de section (34 px).
+    // Instrument Serif est étroite, la phrase tient en 4 lignes sur un petit téléphone.
+    fontSize: 40,
+    lineHeight: 44,
   },
   section: {
     gap: espaces.m,

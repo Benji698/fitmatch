@@ -25,7 +25,7 @@ export default function Connexion() {
       return;
     }
     if (!supabase) {
-      setErreur("Le serveur n'est pas encore branché : l'app tourne en mode démo.");
+      setErreur("Le serveur n’est pas encore branché : l’app tourne en mode démo.");
       return;
     }
 

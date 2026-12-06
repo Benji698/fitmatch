@@ -43,7 +43,7 @@ export default function FicheCoach() {
       <View style={[styles.fond, { paddingTop: insets.top + espaces.xxl, paddingHorizontal: espaces.xl }]}>
         <EtatVide
           titre="Coach introuvable"
-          message="Cette vitrine n'existe pas ou n'est plus publiée."
+          message="Cette vitrine n’existe pas ou n’est plus publiée."
           action={{ titre: 'Retour', onPress: retour }}
         />
       </View>
@@ -90,7 +90,9 @@ function Vitrine({ coach, retour }: { coach: Coach; retour: () => void }) {
   };
 
   const contacter = () => {
-    if (!session) {
+    // Même règle que pour les favoris : en mode démo (sans Supabase), on laisse écrire au coach
+    // pour que la démo fonctionne de bout en bout ; la page de demande l'accepte aussi.
+    if (supabaseConfigure && !session) {
       router.push('/connexion');
       return;
     }
@@ -125,7 +127,7 @@ function Vitrine({ coach, retour }: { coach: Coach; retour: () => void }) {
             </View>
             <View style={styles.titre}>
               <Texte variante="grandTitre">{`${coach.prenom} ${coach.nom}`}</Texte>
-              <Texte variante="secondaire">{`${coach.anneesExperience} ans d'expérience`}</Texte>
+              <Texte variante="secondaire">{`${coach.anneesExperience} ans d’expérience`}</Texte>
             </View>
           </View>
 
@@ -150,7 +152,7 @@ function Vitrine({ coach, retour }: { coach: Coach; retour: () => void }) {
 
           <LigneInfo
             icone="position"
-            titre={`${coach.ville}, jusqu'à ${coach.rayonKm} km`}
+            titre={`${coach.ville}, jusqu’à ${coach.rayonKm} km`}
             detail={coach.lieux.join(' · ')}
           />
 

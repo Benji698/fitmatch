@@ -33,7 +33,7 @@ export default function Bienvenue() {
         <>
           <Bouton titre="Trouver mon coach" onPress={trouverUnCoach} />
           <Bouton titre="Tu es coach ? Crée ta vitrine" onPress={devenirCoach} style="secondaire" />
-          <Bouton titre="J'ai déjà un compte" onPress={seConnecter} style="discret" />
+          <Bouton titre="J’ai déjà un compte" onPress={seConnecter} style="discret" />
         </>
       }>
       <View style={styles.haut}>
