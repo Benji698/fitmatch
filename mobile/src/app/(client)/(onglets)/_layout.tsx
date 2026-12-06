@@ -1,6 +1,6 @@
 // Barre d'onglets du client (et du visiteur non connecté) — navigation.md §3.
 // Ordre voulu : Explorer, Favoris, Accueil au centre, Demandes, Profil.
-// La barre elle-même (pilule flottante en verre) est dessinée dans components/barre-onglets.tsx.
+// La barre elle-même (barre plate collée en bas) est dessinée dans components/barre-onglets.tsx.
 // Chaque onglet correspond à un fichier du dossier : name="accueil" -> accueil.tsx.
 import { BarreOnglets, type Onglet } from '@/components/barre-onglets';
 

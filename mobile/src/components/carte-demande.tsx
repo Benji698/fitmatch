@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 48,
     height: 48,
-    borderRadius: 14,
+    borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.avatar, // carré noir des initiales
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 17,
-    color: couleurs.texteSurAvatar, // initiales ivoire sur le carré noir
+    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
   },
   infos: {
     flex: 1,
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start', // le badge prend seulement la largeur de son texte
     paddingHorizontal: espaces.m,
     paddingVertical: 6,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
   },
   badgeAccent: {
     backgroundColor: couleurs.accentDoux,
@@ -138,13 +138,13 @@ const styles = StyleSheet.create({
     minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: arrondis.pilule,
-    ...boutonPlein, // même aplat vert sapin que les autres boutons principaux
+    borderRadius: arrondis.bouton,
+    ...boutonPlein, // même aplat rouge brique que les autres boutons principaux
   },
 
   texteBoutonAvis: {
     fontFamily: polices.gras,
     fontSize: 15,
-    ...texteSurBouton, // texte crème sur le vert
+    ...texteSurBouton, // texte blanc sur le rouge brique
   },
 });

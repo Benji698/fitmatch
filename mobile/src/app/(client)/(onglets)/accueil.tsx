@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     gap: espaces.s,
     height: 52,
     paddingHorizontal: espaces.l,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     backgroundColor: couleurs.verre,
     borderWidth: 1,
     borderColor: couleurs.bordure,

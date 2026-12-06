@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 56,
     height: 56,
-    borderRadius: 16,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: couleurs.avatar, // carré noir des initiales
@@ -399,7 +399,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 20,
-    color: couleurs.texteSurAvatar, // initiales ivoire sur le carré noir
+    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
   },
   suivi: {
     gap: 0,
@@ -483,19 +483,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: espaces.s,
     minHeight: zoneTactile,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     borderWidth: 1,
     borderColor: couleurs.bordureForte,
   },
   boutonChoixPrincipal: {
-    ...boutonPlein, // même aplat vert sapin que les autres boutons principaux
+    ...boutonPlein, // même aplat rouge brique que les autres boutons principaux
   },
   texteChoix: {
     fontFamily: polices.semiGras,
     fontSize: 15,
   },
   texteChoixPrincipal: {
-    ...texteSurBouton, // texte crème sur le vert
+    ...texteSurBouton, // texte blanc sur le rouge brique
   },
   boutons: {
     gap: espaces.s,

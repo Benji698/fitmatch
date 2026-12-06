@@ -1,4 +1,4 @@
-// "Puce" (chip en anglais) : petite pilule cliquable qui peut être sélectionnée.
+// "Puce" (chip en anglais) : petite étiquette cliquable qui peut être sélectionnée.
 // Utilisée pour choisir des disciplines, des filtres, des publics…
 import { Pressable, StyleSheet, Text } from 'react-native';
 
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   puce: {
     height: 38,
     paddingHorizontal: 14,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     borderWidth: 1,
     justifyContent: 'center',
   },

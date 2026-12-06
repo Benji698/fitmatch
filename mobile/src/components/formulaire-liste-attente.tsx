@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   champ: {
     height: 52,
     paddingHorizontal: espaces.l,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     backgroundColor: couleurs.fondPanneau,
     borderWidth: 1,
     borderColor: couleurs.bordureForte,

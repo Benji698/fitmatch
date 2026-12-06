@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
     minHeight: 40,
     justifyContent: 'center',
     paddingHorizontal: espaces.l,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     borderWidth: 1,
     borderColor: couleurs.accent,
   },
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
   numero: {
     width: 28,
     height: 28,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     backgroundColor: couleurs.avatar,
     alignItems: 'center',
     justifyContent: 'center',

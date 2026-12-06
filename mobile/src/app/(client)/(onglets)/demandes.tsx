@@ -79,8 +79,10 @@ function ListeDemandes({ idClient, margeHaut }: { idClient: string | null; marge
     const etapes = filtre.etapes;
     const filtrees = etapes ? liste.filter((d) => etapes.includes(d.etape)) : liste;
     // Les avis à laisser passent en premier : c'est la seule action qui attend le client.
-    // (toSorted fait une copie triée ; les autres gardent leur ordre, du plus récent au plus ancien.)
-    return filtrees.toSorted((a, b) => Number(b.etape === 'avisALaisser') - Number(a.etape === 'avisALaisser'));
+    // [...filtrees] fait une copie avant de trier, pour ne pas abîmer la liste d'origine ;
+    // les autres gardent leur ordre, du plus récent au plus ancien.
+    // (Pas de toSorted : le moteur JavaScript de l'app iPhone ne le connaît pas et l'écran plantait.)
+    return [...filtrees].sort((a, b) => Number(b.etape === 'avisALaisser') - Number(a.etape === 'avisALaisser'));
   }, [demandes, filtre]);
 
   // Nombre de rendez-vous passés qui attendent un avis, rappelé sous le titre.

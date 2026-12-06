@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 64,
     height: 64,
-    borderRadius: 12,
+    borderRadius: 8,
     borderCurve: 'continuous',
     backgroundColor: couleurs.avatar, // carré noir des initiales
     alignItems: 'center',
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 24,
-    color: couleurs.texteSurAvatar, // initiales ivoire sur le carré noir
+    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
   },
   infos: {
     flex: 1, // prend toute la place restante à droite de l'avatar

@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   pastille: {
     paddingHorizontal: espaces.m,
     paddingVertical: 4,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     backgroundColor: couleurs.accentDoux,
   },
   pastillePleine: {
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     color: couleurs.texte, // texte foncé sur la pastille légère
   },
   texteScorePlein: {
-    color: couleurs.surAccent, // texte crème sur la pastille vert sapin
+    color: couleurs.surAccent, // texte blanc sur la pastille rouge brique
   },
   raison: {
     flex: 1, // une raison trop longue est coupée avec « … » au lieu de déborder

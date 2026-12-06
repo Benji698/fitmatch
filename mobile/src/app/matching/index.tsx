@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     borderColor: couleurs.bordure,
   },
   optionChoisie: {
-    borderColor: couleurs.accent, // la réponse choisie ressort en vert sapin
+    borderColor: couleurs.accent, // la réponse choisie ressort en rouge brique
     backgroundColor: couleurs.accentDoux,
   },
   texteOption: {

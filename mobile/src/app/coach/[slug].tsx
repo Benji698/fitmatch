@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 84,
     height: 84,
-    borderRadius: 18,
+    borderRadius: 10,
     borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
   grandesInitiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 30,
-    color: couleurs.texteSurAvatar, // initiales ivoire sur le carré noir
+    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
   },
 
   panneau: {
@@ -406,7 +406,7 @@ const styles = StyleSheet.create({
     gap: espaces.xs,
     paddingHorizontal: espaces.m,
     paddingVertical: 5,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     borderWidth: 1,
     borderColor: couleurs.bordureForte,
   },
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
     gap: 14,
     padding: 10,
     paddingRight: espaces.l,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     borderWidth: 1,
     borderColor: couleurs.bordure,
     backgroundColor: couleurs.verreLeger,
@@ -449,7 +449,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 2,
     padding: 4,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     backgroundColor: couleurs.verre,
     borderWidth: 1,
     borderColor: couleurs.bordure,
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
   onglet: {
     flex: 1, // les 4 onglets se partagent la largeur à parts égales
     height: 40,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     alignItems: 'center',
     justifyContent: 'center',
   },

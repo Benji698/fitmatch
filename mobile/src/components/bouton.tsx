@@ -1,7 +1,7 @@
-// Bouton en forme de pilule.
+// Bouton aux angles légèrement arrondis (style « Club de sport »).
 // Trois styles :
-// - "principal" : aplat vert sapin, pour l'action la plus importante de l'écran (une seule par écran)
-// - "secondaire" : fond ivoire et liseré beige, pour une action alternative
+// - "principal" : aplat rouge brique, pour l'action la plus importante de l'écran (une seule par écran)
+// - "secondaire" : fond blanc et liseré gris, pour une action alternative
 // - "discret" : simple texte, pour un lien peu important
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 
@@ -38,7 +38,7 @@ export function Bouton({ titre, onPress, style = 'principal', chargement = false
 const styles = StyleSheet.create({
   base: {
     minHeight: 52,
-    borderRadius: arrondis.pilule,
+    borderRadius: arrondis.bouton,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   },
   textePrincipal: {
     fontFamily: polices.moyen,
-    ...texteSurBouton, // texte crème sur le vert
+    ...texteSurBouton, // texte blanc sur le rouge brique
   },
   texteAutre: {
     fontFamily: polices.moyen,

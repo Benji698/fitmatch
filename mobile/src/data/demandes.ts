@@ -169,7 +169,8 @@ export async function listerMesDemandes(idClient: string | null): Promise<Demand
   });
 
   if (!supabase || !idClient) {
-    return demandesDemo.toSorted((a, b) => b.dateEnvoi.localeCompare(a.dateEnvoi)).map(avecEtape);
+    // Copie avant de trier ([...] au lieu de toSorted, inconnu du moteur JavaScript de l'iPhone).
+    return [...demandesDemo].sort((a, b) => b.dateEnvoi.localeCompare(a.dateEnvoi)).map(avecEtape);
   }
 
   // 1) Les demandes, avec le slug du coach, la discipline et l'éventuel avis (tables liées).

@@ -1,6 +1,6 @@
 // Composant de texte de l'app. En React Native, tout texte affiché doit être
 // dans un <Text>. On l'enveloppe ici pour appliquer automatiquement
-// la police Urbanist et les couleurs du thème, selon une "variante".
+// les polices et les couleurs du thème, selon une "variante".
 import { StyleSheet, Text, type TextProps } from 'react-native';
 
 import { couleurs, polices, tailles } from '@/theme/theme';
@@ -39,7 +39,7 @@ export function Texte({ variante = 'corps', style, niveauTitre, ...reste }: Prop
 // StyleSheet.create prépare les styles une seule fois, au chargement du fichier,
 // au lieu de recréer un objet à chaque affichage (meilleures performances).
 const styles = StyleSheet.create({
-  // Les titres sont en serif (Newsreader), le reste en Urbanist.
+  // Les titres sont en Oswald (police haute et serrée), le reste en Work Sans.
   grandTitre: {
     fontFamily: polices.titre,
     fontSize: tailles.grandTitre,
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     fontSize: tailles.sousTitre + 1,
     color: couleurs.texte,
   },
-  // Nom d'un coach sur une carte : serif, un peu plus grand que le texte courant.
+  // Nom d’un coach sur une carte : en Oswald, un peu plus grand que le texte courant.
   nom: {
     fontFamily: polices.titre,
     fontSize: 18,
@@ -93,6 +93,6 @@ const styles = StyleSheet.create({
   lien: {
     fontFamily: polices.semiGras,
     fontSize: tailles.petit,
-    color: couleurs.accentTexte, // vert sapin
+    color: couleurs.accentTexte, // rouge brique
   },
 });

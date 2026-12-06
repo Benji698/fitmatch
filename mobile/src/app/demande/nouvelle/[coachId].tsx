@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   avatar: {
     width: 56,
     height: 56,
-    borderRadius: 16,
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
     // Même dégradé que la carte coach, en attendant les vraies photos.
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   initiales: {
     fontFamily: polices.titreMoyen,
     fontSize: 20,
-    color: couleurs.texteSurAvatar, // initiales ivoire sur le carré noir
+    color: couleurs.texteSurAvatar, // initiales blanches sur le carré marine
   },
   rappelTexte: {
     flex: 1,

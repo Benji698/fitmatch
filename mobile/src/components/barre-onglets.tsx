@@ -1,5 +1,5 @@
-// Barre d'onglets FitMatch : une barre plate collée en bas de l'écran, fond crème,
-// séparée du contenu par un trait fin. L'onglet actif passe en vert sapin.
+// Barre d'onglets FitMatch : une barre plate collée en bas de l'écran, fond blanc cassé,
+// séparée du contenu par un trait fin. L'onglet actif passe en rouge brique.
 // Utilisée sur iPhone, Android et web (on n'utilise pas la barre système NativeTabs,
 // qui ne permet pas ce style).
 // Construite avec les composants "sans style" d'expo-router/ui :
@@ -65,7 +65,7 @@ export function BarreOnglets({ onglets }: { onglets: Onglet[] }) {
 type PropsBouton = Omit<TabTriggerSlotProps, 'ref'> & { libelle: string; icone: NomIcone };
 
 function BoutonOnglet({ libelle, icone, isFocused, ...reste }: PropsBouton) {
-  // L'onglet actif passe en vert sapin, les autres restent gris.
+  // L'onglet actif passe en rouge brique, les autres restent gris.
   const couleur = isFocused ? couleurs.accent : couleurs.texteDiscret;
   return (
     <Pressable
