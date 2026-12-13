@@ -158,6 +158,70 @@ let demandesDemo: DemandeBrute[] = [
   },
 ];
 
+// ---------- Sauvegarde du mode démo (stockage local) ----------
+// Sans base de données, on garde dans le stockage local de l'appareil (localStorage) :
+// - les demandes envoyées par le visiteur, pour les retrouver après un rechargement ;
+// - les changements de statut (réponse du coach, annulation du client).
+// Le coach de démo et le client de démo voient ainsi la même chose, même après fermeture.
+const CLE_ENVOYEES = 'fitmatch-demo-demandes-envoyees';
+const CLE_STATUTS = 'fitmatch-demo-statuts-demandes';
+
+// Lit une valeur JSON ; renvoie "defaut" si le stockage n'existe pas (fabrication du site) ou est abîmé.
+function lireStockage<T>(cle: string, defaut: T): T {
+  try {
+    if (typeof localStorage === 'undefined') return defaut;
+    const texte = localStorage.getItem(cle);
+    return texte ? (JSON.parse(texte) as T) : defaut;
+  } catch {
+    return defaut;
+  }
+}
+
+function ecrireStockage(cle: string, valeur: unknown): void {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(cle, JSON.stringify(valeur));
+  } catch {
+    // Stockage plein ou interdit (navigation privée) : la démo continue en mémoire.
+  }
+}
+
+// Statuts modifiés en démo, par identifiant de demande (ex. { d2: 'acceptee' }).
+let statutsDemo: Record<string, StatutDemande> = {};
+// Les demandes envoyées par le visiteur depuis la fiche d'un coach.
+let envoyeesDemo: DemandeBrute[] = [];
+// Le stockage est lu une seule fois, au premier besoin (et jamais pendant la fabrication du site).
+let stockageLu = false;
+function chargerStockageDemo() {
+  if (stockageLu || supabase) return;
+  stockageLu = true;
+  statutsDemo = lireStockage(CLE_STATUTS, {});
+  envoyeesDemo = lireStockage(CLE_ENVOYEES, []);
+  // On remet les demandes sauvegardées en tête, sans doublon.
+  const dejaLa = new Set(demandesDemo.map((d) => d.id));
+  demandesDemo = [...envoyeesDemo.filter((d) => !dejaLa.has(d.id)), ...demandesDemo];
+}
+
+// Statut d'une demande en démo : celui sauvegardé s'il a changé, sinon celui d'origine.
+export function statutDemo(id: string, statutDeDepart: StatutDemande): StatutDemande {
+  chargerStockageDemo();
+  return statutsDemo[id] ?? statutDeDepart;
+}
+
+// Enregistre un nouveau statut en démo (en mémoire et dans le stockage local).
+export function enregistrerStatutDemo(id: string, statut: StatutDemande): void {
+  chargerStockageDemo();
+  statutsDemo = { ...statutsDemo, [id]: statut };
+  ecrireStockage(CLE_STATUTS, statutsDemo);
+}
+
+// Demandes envoyées en démo à un coach donné (utilisé par l'espace coach, demandes-recues.ts).
+export function demandesDemoPourCoach(idCoach: string): Omit<DemandeClient, 'etape'>[] {
+  chargerStockageDemo();
+  return demandesDemo
+    .filter((d) => d.coach.id === idCoach)
+    .map((d) => ({ ...d, statut: statutsDemo[d.id] ?? d.statut }));
+}
+
 // ---------- Fonctions utilisées par les écrans ----------
 
 // Les demandes envoyées par le client connecté, de la plus récente à la plus ancienne.
@@ -169,8 +233,11 @@ export async function listerMesDemandes(idClient: string | null): Promise<Demand
   });
 
   if (!supabase || !idClient) {
+    chargerStockageDemo();
     // Copie avant de trier ([...] au lieu de toSorted, inconnu du moteur JavaScript de l'iPhone).
-    return [...demandesDemo].sort((a, b) => b.dateEnvoi.localeCompare(a.dateEnvoi)).map(avecEtape);
+    return [...demandesDemo]
+      .sort((a, b) => b.dateEnvoi.localeCompare(a.dateEnvoi))
+      .map((d) => avecEtape({ ...d, statut: statutsDemo[d.id] ?? d.statut })); // statut sauvegardé (réponse du coach…)
   }
 
   // 1) Les demandes, avec le slug du coach, la discipline et l'éventuel avis (tables liées).
@@ -257,22 +324,24 @@ export async function envoyerDemande(demande: NouvelleDemande): Promise<void> {
   // Mode démo : on attend un peu (comme un vrai envoi) puis on ajoute la demande à la liste en mémoire.
   if (!supabase) {
     await new Promise((resolve) => setTimeout(resolve, 600));
-    demandesDemo = [
-      {
-        id: `d${Date.now()}`, // identifiant unique basé sur l'heure
-        coach: coachDemo(demande.idCoach),
-        discipline: demande.discipline,
-        objectif: demande.objectif,
-        message: demande.message,
-        disponibilites: demande.disponibilites,
-        statut: 'envoyee',
-        dateEnvoi: new Date().toISOString(),
-        dateRendezVous: null,
-        avisLaisse: false,
-        monAvis: null,
-      },
-      ...demandesDemo,
-    ];
+    chargerStockageDemo();
+    const nouvelle: DemandeBrute = {
+      id: `d${Date.now()}`, // identifiant unique basé sur l'heure
+      coach: coachDemo(demande.idCoach),
+      discipline: demande.discipline,
+      objectif: demande.objectif,
+      message: demande.message,
+      disponibilites: demande.disponibilites,
+      statut: 'envoyee',
+      dateEnvoi: new Date().toISOString(),
+      dateRendezVous: null,
+      avisLaisse: false,
+      monAvis: null,
+    };
+    demandesDemo = [nouvelle, ...demandesDemo];
+    // Sauvegarde : la demande est retrouvée après un rechargement, côté client comme côté coach.
+    envoyeesDemo = [nouvelle, ...envoyeesDemo];
+    ecrireStockage(CLE_ENVOYEES, envoyeesDemo);
     return;
   }
   const { error } = await supabase.from('demande_contact').insert({
@@ -357,7 +426,7 @@ export async function lireCoordonnees(demande: DemandeClient): Promise<Coordonne
 export async function annulerDemande(id: string): Promise<void> {
   if (!supabase) {
     await new Promise((resolve) => setTimeout(resolve, 400));
-    demandesDemo = demandesDemo.map((d) => (d.id === id ? { ...d, statut: 'annulee' } : d));
+    enregistrerStatutDemo(id, 'annulee');
     return;
   }
   const { error } = await supabase

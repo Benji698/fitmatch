@@ -111,6 +111,7 @@ function Navigation() {
       {/* "title" sert aussi de texte au bouton retour des écrans suivants (sur le web). */}
       <Stack.Screen name="(client)/(onglets)" options={{ headerShown: false, animation: 'fade', title: 'Accueil' }} />
       <Stack.Screen name="pro/(onglets)" options={{ headerShown: false, animation: 'fade', title: 'Tableau de bord' }} />
+      <Stack.Screen name="pro/demande/[id]" options={{ title: 'Demande reçue' }} />
       {/* La fiche coach dessine ses propres boutons ronds sur le visuel (maquette « Coach »). */}
       <Stack.Screen name="coach/[slug]" options={{ headerShown: false, title: 'Fiche coach' }} />
       <Stack.Screen name="demande/nouvelle/[coachId]" options={{ title: 'Contacter' }} />
