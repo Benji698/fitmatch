@@ -15,5 +15,9 @@ mobile/.expo/
 .claude/settings.local.json
 mobile/.impeccable/
 
+# Vidéo de présentation (Remotion) : gros fichiers rendus, et un morceau de musique
+# protégé par le droit d'auteur qui ne doit pas finir sur le dépôt public
+video/
+
 # Fichiers ajoutés par macOS
 .DS_Store
